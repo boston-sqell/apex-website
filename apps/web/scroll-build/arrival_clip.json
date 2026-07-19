@@ -1,0 +1,38 @@
+[
+  {
+    "created_at": "2026-07-19T06:32:07.39255Z",
+    "display_name": "Seedance 2.0 Mini",
+    "id": "fb272a9b-9b5e-4bbe-91cd-ea14dc9cced8",
+    "job_type": "seedance_2_0_mini",
+    "min_result_url": null,
+    "params": {
+      "aspect_ratio": "16:9",
+      "duration": 10,
+      "generate_audio": true,
+      "genre": "auto",
+      "height": 720,
+      "medias": [
+        {
+          "data": {
+            "id": "903fc98e-cf8e-42dd-a511-533f40b4bd0e",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FlHLmtpdbbttJK5lw94richbN7/903fc98e-cf8e-42dd-a511-533f40b4bd0e.png"
+          },
+          "role": "start_image"
+        }
+      ],
+      "multi_prompt": [],
+      "multi_shot_mode": "custom",
+      "multi_shots": false,
+      "prompt": "Continue the exact same slow forward camera drift from the previous frame, no cut. The loaded container ship approaches its destination harbor as a new port skyline and yellow gantry cranes gradually rise on the horizon ahead. Glide steadily forward toward the arrival berth, cranes and stacked containers growing closer on both sides, calm harbor water, matching warm sunset light, photorealistic. Container stacks on the deck remain identical and stable. No morphing, no disappearing objects, no camera reversal. End in a slow steady forward drift as the ship arrives alongside the quay.",
+      "prompt_language": "en",
+      "reference_elements": [],
+      "resolution": "720p",
+      "speedramp": "auto",
+      "width": 1280
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FlHLmtpdbbttJK5lw94richbN7/hf_20260719_063207_fb272a9b-9b5e-4bbe-91cd-ea14dc9cced8.mp4",
+    "status": "completed",
+    "thumbnail_url": "https://cdn.higgsfield.ai/user_3FlHLmtpdbbttJK5lw94richbN7/hf_20260719_063207_fb272a9b-9b5e-4bbe-91cd-ea14dc9cced8_thumbnail.webp"
+  }
+]

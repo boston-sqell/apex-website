@@ -1,0 +1,28 @@
+[
+  {
+    "created_at": "2026-07-19T05:58:56.636355Z",
+    "display_name": "Flux Kontext",
+    "id": "2b7e55c5-d1b5-4808-b8d7-318250d81aeb",
+    "job_type": "flux_kontext",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FlHLmtpdbbttJK5lw94richbN7/hf_20260719_055856_2b7e55c5-d1b5-4808-b8d7-318250d81aeb_min.webp",
+    "params": {
+      "aspect_ratio": "16:9",
+      "batch_size": 1,
+      "enhance_prompt": true,
+      "height": 752,
+      "input_images": [
+        {
+          "id": "ab265546-2ee9-4823-b99a-896bf38e17a0",
+          "type": "media_input",
+          "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FlHLmtpdbbttJK5lw94richbN7/ab265546-2ee9-4823-b99a-896bf38e17a0.png"
+        }
+      ],
+      "multi_ref": false,
+      "prompt": "Remove the white passenger airplane flying in the sky and replace it with a natural sunset sky featuring soft clouds that blend seamlessly with the surrounding sky. Maintain the photorealistic style, preserving the same lighting and color tones. Keep the black and red container ship on the left, the yellow gantry crane with suspended red container, the row of white trucks on the quay, the vibrant stacked containers on the right, the harbor water with reflections, and the distant city skyline exactly as they are.",
+      "seed": 169472,
+      "width": 1392
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FlHLmtpdbbttJK5lw94richbN7/hf_20260719_055856_2b7e55c5-d1b5-4808-b8d7-318250d81aeb.png",
+    "status": "completed"
+  }
+]

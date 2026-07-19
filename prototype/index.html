@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Apex Logistics — Every box, in view</title>
+  <meta name="description" content="Apex Logistics gives you live, DCSA-aligned shipment visibility across ocean carriers. Track a container, B/L, or booking in seconds — no login." />
+  <meta name="theme-color" content="#0b2a4a" />
+  <meta property="og:title" content="Apex Logistics — Every box, in view" />
+  <meta property="og:description" content="Live ocean shipment visibility. Track your container, B/L, or booking." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Scroll progress voyage rail -->
+  <div class="voyage-rail" aria-hidden="true">
+    <div class="voyage-rail__line"><span class="voyage-rail__fill" data-rail-fill></span></div>
+    <ul class="voyage-rail__nodes">
+      <li data-node="0"></li><li data-node="1"></li><li data-node="2"></li><li data-node="3"></li><li data-node="4"></li>
+    </ul>
+  </div>
+
+  <!-- Fixed cinematic stage: crossfading SVG scenes + shared sky -->
+  <div class="stage" aria-hidden="true">
+    <div class="stage__sky" data-sky></div>
+    <div class="stage__scenes">
+      <div class="scene scene--port is-active" data-scene="0">
+        <svg viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice">
+          <g class="parallax" data-depth="0.05">
+            <circle cx="960" cy="150" r="70" fill="rgba(255,214,150,.9)"/>
+          </g>
+          <g class="parallax" data-depth="0.12" opacity=".5">
+            <ellipse cx="300" cy="130" rx="120" ry="34" fill="#fff"/>
+            <ellipse cx="760" cy="90" rx="90" ry="26" fill="#fff"/>
+          </g>
+          <!-- water -->
+          <rect x="0" y="520" width="1200" height="180" fill="rgba(9,45,84,.55)"/>
+          <!-- quay -->
+          <rect x="0" y="500" width="1200" height="40" fill="#13375f"/>
+          <!-- stacked containers -->
+          <g class="containers">
+            <rect x="70" y="430" width="120" height="60" rx="4" fill="#e0553b"/>
+            <rect x="70" y="368" width="120" height="60" rx="4" fill="#f0a83c"/>
+            <rect x="200" y="430" width="120" height="60" rx="4" fill="#2f9e8f"/>
+            <rect x="200" y="368" width="120" height="60" rx="4" fill="#c94b6f"/>
+          </g>
+          <!-- gantry crane -->
+          <g class="crane" stroke="#9fc0e0" stroke-width="8" fill="none">
+            <line x1="520" y1="500" x2="520" y2="120"/>
+            <line x1="720" y1="500" x2="720" y2="120"/>
+            <line x1="480" y1="120" x2="1040" y2="120"/>
+          </g>
+          <g class="crane-trolley" data-lift>
+            <line x1="860" y1="120" x2="860" y2="300" stroke="#7fa7cc" stroke-width="4"/>
+            <rect x="800" y="300" width="120" height="58" rx="4" fill="#22d3ee"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="scene scene--depart" data-scene="1">
+        <svg viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice">
+          <rect x="0" y="470" width="1200" height="230" fill="rgba(9,45,84,.6)"/>
+          <g class="waves"><path d="M0 500 q60 -18 120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0 t120 0" fill="none" stroke="rgba(180,220,255,.35)" stroke-width="3"/></g>
+          <!-- vessel -->
+          <g class="vessel" data-vessel>
+            <rect x="360" y="430" width="470" height="70" rx="8" fill="#0e2f52"/>
+            <path d="M360 500 L830 500 L790 540 L400 540 Z" fill="#0a2340"/>
+            <rect x="400" y="378" width="360" height="54" rx="4" fill="#2f9e8f"/>
+            <rect x="400" y="330" width="360" height="46" rx="4" fill="#e0553b"/>
+            <rect x="770" y="360" width="60" height="70" fill="#dfe9f5"/>
+            <rect x="784" y="374" width="32" height="18" fill="#7fa7cc"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="scene scene--ocean" data-scene="2">
+        <svg viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice">
+          <rect x="0" y="440" width="1200" height="260" fill="rgba(7,38,72,.7)"/>
+          <path class="route" d="M120 560 C 380 520, 520 600, 780 520 S 1080 470, 1120 500" fill="none" stroke="rgba(34,211,238,.7)" stroke-width="4" stroke-dasharray="10 12"/>
+          <g class="vessel vessel--mid" data-vessel>
+            <rect x="540" y="470" width="150" height="26" rx="5" fill="#0e2f52"/>
+            <path d="M540 496 L690 496 L672 512 L558 512 Z" fill="#0a2340"/>
+            <rect x="556" y="452" width="120" height="20" rx="3" fill="#e0553b"/>
+            <rect x="676" y="458" width="18" height="20" fill="#dfe9f5"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="scene scene--arrive" data-scene="3">
+        <svg viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice">
+          <g class="parallax" data-depth="0.08" opacity=".85">
+            <rect x="820" y="250" width="60" height="250" fill="#123457"/>
+            <rect x="900" y="200" width="70" height="300" fill="#0f2c4c"/>
+            <rect x="990" y="290" width="55" height="210" fill="#143a60"/>
+            <rect x="1060" y="230" width="66" height="270" fill="#0f2c4c"/>
+          </g>
+          <rect x="0" y="500" width="1200" height="200" fill="rgba(7,38,72,.7)"/>
+          <rect x="760" y="480" width="440" height="30" fill="#13375f"/>
+          <g class="vessel vessel--arrive" data-vessel>
+            <rect x="230" y="430" width="430" height="66" rx="8" fill="#0e2f52"/>
+            <path d="M230 496 L660 496 L624 534 L266 534 Z" fill="#0a2340"/>
+            <rect x="266" y="384" width="330" height="50" rx="4" fill="#f0a83c"/>
+            <rect x="606" y="360" width="54" height="70" fill="#dfe9f5"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="scene scene--delivered" data-scene="4">
+        <svg viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice">
+          <rect x="0" y="520" width="1200" height="180" fill="#0c2542"/>
+          <rect x="0" y="512" width="1200" height="10" fill="#16406b"/>
+          <!-- truck -->
+          <g class="truck" data-truck>
+            <rect x="470" y="360" width="300" height="140" rx="8" fill="#22d3ee"/>
+            <rect x="770" y="410" width="120" height="90" rx="8" fill="#0e2f52"/>
+            <rect x="792" y="430" width="60" height="40" rx="4" fill="#bfe6f2"/>
+            <circle cx="560" cy="512" r="30" fill="#0a1a2e" stroke="#5b7fa6" stroke-width="6"/>
+            <circle cx="820" cy="512" r="30" fill="#0a1a2e" stroke="#5b7fa6" stroke-width="6"/>
+          </g>
+          <g class="tick" data-tick>
+            <circle cx="900" cy="250" r="52" fill="rgba(45,212,168,.18)" stroke="#2dd4a8" stroke-width="4"/>
+            <path d="M876 252 l16 18 l34 -40" fill="none" stroke="#2dd4a8" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+    <div class="stage__vignette"></div>
+  </div>
+
+  <!-- Fixed navbar -->
+  <header class="nav" data-nav>
+    <a class="brand" href="#home" aria-label="Apex Logistics home">
+      <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 L29 27 H3 Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M16 12 L22 24 H10 Z" fill="currentColor"/></svg>
+      <span>APEX<b>LOGISTICS</b></span>
+    </a>
+    <nav class="nav__links" aria-label="Primary">
+      <a href="#home" data-link="0">Home</a>
+      <a href="#about" data-link="1">About</a>
+      <a href="#services" data-link="2">Services</a>
+      <a href="#contact" data-link="3">Contact</a>
+    </nav>
+    <a href="#tracking" class="btn btn--cta" data-track-cta>Track shipment</a>
+  </header>
+
+  <main>
+    <!-- STATION 1 — HOME -->
+    <section class="station station--hero" id="home" aria-labelledby="home-h">
+      <div class="wrap hero__inner">
+        <p class="eyebrow reveal">Ocean shipment visibility · DCSA-aligned</p>
+        <h1 id="home-h" class="reveal">Every box,<br><span class="accgrad">in view.</span></h1>
+        <p class="lede reveal">From the gantry crane at origin to the gate-out at destination, Apex Logistics tracks your container across every carrier, terminal, and vessel — in one honest timeline.</p>
+        <div class="hero__actions reveal">
+          <a href="#tracking" class="btn btn--cta btn--lg" data-track-cta>Track your shipment</a>
+          <a href="#services" class="btn btn--ghost btn--lg">Explore services</a>
+        </div>
+        <p class="hero__hint reveal" aria-hidden="true">Scroll to begin the voyage ↓</p>
+      </div>
+    </section>
+
+    <!-- STATION 2 — ABOUT -->
+    <section class="station" id="about" aria-labelledby="about-h">
+      <div class="wrap">
+        <p class="eyebrow reveal">02 — About us</p>
+        <h2 id="about-h" class="reveal">Built for the people who own the exception, not the average.</h2>
+        <p class="lede reveal">We normalize carrier, terminal, and vessel data into a single DCSA Track &amp; Trace–aligned event store — so planned, estimated, and actual are never confused, and an ETA change is history you can audit, not a number that silently moved.</p>
+        <ul class="stats" data-stats>
+          <li class="reveal"><span class="stat__num" data-count="248000" data-suffix="+">0</span><span class="stat__label">Milestones normalized</span></li>
+          <li class="reveal"><span class="stat__num" data-count="640" data-suffix="+">0</span><span class="stat__label">Ports &amp; terminals</span></li>
+          <li class="reveal"><span class="stat__num" data-count="40" data-suffix="+">0</span><span class="stat__label">Carriers reconciled</span></li>
+          <li class="reveal"><span class="stat__num" data-count="99.5" data-decimals="1" data-suffix="%">0</span><span class="stat__label">Webhook uptime SLA</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- STATION 3 — SERVICES -->
+    <section class="station" id="services" aria-labelledby="services-h">
+      <div class="wrap">
+        <p class="eyebrow reveal">03 — Services</p>
+        <h2 id="services-h" class="reveal">Door to door, and every leg between.</h2>
+        <div class="cards" data-cards>
+          <article class="card reveal"><span class="card__ico">◲</span><h3>FCL / LCL Ocean</h3><p>Full- and less-than-container ocean freight with container-level milestone tracking across all major alliances.</p></article>
+          <article class="card reveal"><span class="card__ico">✈</span><h3>Air Freight</h3><p>Time-critical airfreight with AWB-linked status and consolidated visibility beside your ocean moves.</p></article>
+          <article class="card reveal"><span class="card__ico">▤</span><h3>Customs Brokerage</h3><p>Clearance handled in step with the shipment timeline, with hold and release flags surfaced early.</p></article>
+          <article class="card reveal"><span class="card__ico">◱</span><h3>Inland Drayage</h3><p>First- and last-mile inland moves stitched onto the same journey — no visibility gap at the port fence.</p></article>
+          <article class="card reveal"><span class="card__ico">▦</span><h3>Warehousing</h3><p>Bonded and general storage with gate-in / gate-out events and empty-return deadline watchdogs.</p></article>
+          <article class="card reveal"><span class="card__ico">◈</span><h3>Exception Management</h3><p>Rolled cargo, unexpected transshipment, and D&amp;D deadlines flagged by an engine, not a spreadsheet.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATION 4 — CONTACT -->
+    <section class="station" id="contact" aria-labelledby="contact-h">
+      <div class="wrap contact__grid">
+        <div>
+          <p class="eyebrow reveal">04 — Contact us</p>
+          <h2 id="contact-h" class="reveal">Talk to a person who knows your lane.</h2>
+          <p class="lede reveal">Tell us your carrier mix and monthly volume and we'll map the fastest route to live visibility.</p>
+          <ul class="offices reveal">
+            <li><b>Rotterdam</b><span>Wilhelminakade 909 · +31 10 000 0000</span></li>
+            <li><b>Singapore</b><span>1 Marina Blvd · +65 6000 0000</span></li>
+            <li><b>Los Angeles</b><span>Terminal Island Fwy · +1 310 000 0000</span></li>
+          </ul>
+        </div>
+        <form class="contact-form reveal" data-contact novalidate>
+          <div class="field"><label for="cf-name">Name</label><input id="cf-name" name="name" type="text" required autocomplete="name" /></div>
+          <div class="field"><label for="cf-email">Work email</label><input id="cf-email" name="email" type="email" required autocomplete="email" /></div>
+          <div class="field"><label for="cf-msg">How can we help?</label><textarea id="cf-msg" name="message" rows="4" required></textarea></div>
+          <!-- honeypot -->
+          <div class="hp" aria-hidden="true"><label>Leave blank<input tabindex="-1" autocomplete="off" name="company_url" /></label></div>
+          <button class="btn btn--cta btn--lg" type="submit">Send message</button>
+          <p class="form-note" data-contact-note role="status"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- STATION 5 — TRACKING -->
+    <section class="station station--track" id="tracking" aria-labelledby="track-h">
+      <div class="wrap">
+        <p class="eyebrow reveal">05 — Live tracking</p>
+        <h2 id="track-h" class="reveal">The journey ends where visibility begins.</h2>
+        <p class="lede reveal">Enter a container number (ISO 6346), a bill of lading, or a booking reference. No login required.</p>
+
+        <form class="tracker" data-tracker novalidate>
+          <div class="tracker__row">
+            <div class="tracker__input">
+              <input id="trk-ref" name="ref" type="text" inputmode="latin" autocomplete="off" spellcheck="false"
+                     placeholder="e.g. MSCU1234566" aria-label="Container, B/L, or booking reference" />
+              <span class="tracker__detect" data-detect></span>
+            </div>
+            <select name="carrier" data-carrier aria-label="Carrier">
+              <option value="">Auto-detect carrier</option>
+              <option value="MAEU">Maersk</option>
+              <option value="MSCU">MSC</option>
+              <option value="CMDU">CMA CGM</option>
+              <option value="HLCU">Hapag-Lloyd</option>
+              <option value="ONEY">ONE</option>
+              <option value="COSU">COSCO</option>
+              <option value="EGLV">Evergreen</option>
+            </select>
+            <button class="btn btn--cta" type="submit">Track</button>
+          </div>
+          <p class="tracker__hint" data-track-hint role="status" aria-live="polite">Try the demo references: <button type="button" class="linkbtn" data-demo="MSCU1234566">MSCU1234566</button> · <button type="button" class="linkbtn" data-demo="MAEU765432190">B/L MAEU765432190</button></p>
+        </form>
+
+        <div class="result" data-result hidden></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot__inner">
+      <span>© <span data-year></span> Apex Logistics — placeholder brand. Prototype scroll build.</span>
+      <span class="foot__meta">Front-end demo · mock tracking data · SSR-ready</span>
+    </div>
+  </footer>
+
+  <noscript><style>.stage,.voyage-rail{display:none}.reveal{opacity:1!important;transform:none!important}</style></noscript>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js" defer></script>
+  <script src="js/tracking.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

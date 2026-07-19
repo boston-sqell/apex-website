@@ -1,0 +1,38 @@
+[
+  {
+    "created_at": "2026-07-19T06:10:06.866952Z",
+    "display_name": "Seedance 2.0 Mini",
+    "id": "e32e2b0c-3134-4e98-aa8c-f41b05935fcf",
+    "job_type": "seedance_2_0_mini",
+    "min_result_url": null,
+    "params": {
+      "aspect_ratio": "16:9",
+      "duration": 10,
+      "generate_audio": true,
+      "genre": "auto",
+      "height": 720,
+      "medias": [
+        {
+          "data": {
+            "id": "7575bd97-c8c9-4cda-ae94-eaa588f5310e",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FlHLmtpdbbttJK5lw94richbN7/7575bd97-c8c9-4cda-ae94-eaa588f5310e.png"
+          },
+          "role": "start_image"
+        }
+      ],
+      "multi_prompt": [],
+      "multi_shot_mode": "custom",
+      "multi_shots": false,
+      "prompt": "Continue the exact same slow forward camera drift from the previous frame, no cut. Follow above the loaded container ship as it leaves the harbor and enters the open sea. Port cranes recede behind, the wake gradually builds, container stacks remain identical and stable, and the horizon opens ahead. Natural maritime motion, matching sunset light, no morphing or camera reversal. End drifting steadily toward the horizon.",
+      "prompt_language": "en",
+      "reference_elements": [],
+      "resolution": "720p",
+      "speedramp": "auto",
+      "width": 1280
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FlHLmtpdbbttJK5lw94richbN7/hf_20260719_061006_e32e2b0c-3134-4e98-aa8c-f41b05935fcf.mp4",
+    "status": "completed",
+    "thumbnail_url": "https://cdn.higgsfield.ai/user_3FlHLmtpdbbttJK5lw94richbN7/hf_20260719_061006_e32e2b0c-3134-4e98-aa8c-f41b05935fcf_thumbnail.webp"
+  }
+]

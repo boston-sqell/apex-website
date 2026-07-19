@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "apex-web",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["--filter", "@apex/web", "dev"],
+      "port": 3000
+    },
+    {
+      "name": "apex-web-3100",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["--filter", "@apex/web", "dev", "-p", "3100"],
+      "port": 3100
+    }
+  ]
+}

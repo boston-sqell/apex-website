@@ -1,0 +1,38 @@
+[
+  {
+    "created_at": "2026-07-19T06:02:06.359108Z",
+    "display_name": "Seedance 2.0 Mini",
+    "id": "df92fb06-8290-4c79-a038-ebd3d907488f",
+    "job_type": "seedance_2_0_mini",
+    "min_result_url": null,
+    "params": {
+      "aspect_ratio": "16:9",
+      "duration": 10,
+      "generate_audio": true,
+      "genre": "auto",
+      "height": 720,
+      "medias": [
+        {
+          "data": {
+            "id": "871e7587-a46d-43f4-9475-0276f2bef904",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3FlHLmtpdbbttJK5lw94richbN7/871e7587-a46d-43f4-9475-0276f2bef904.png"
+          },
+          "role": "start_image"
+        }
+      ],
+      "multi_prompt": [],
+      "multi_shot_mode": "custom",
+      "multi_shots": false,
+      "prompt": "Single continuous cinematic camera move, no cuts. Begin with a slow forward glide toward the suspended red container. Follow this exact container as the gantry crane carries it over the ship and lowers it precisely into an open cargo bay. Continue smoothly above the loaded ship's deck toward the bow and open harbor. Realistic heavy crane motion, stable geometry and scale, subtle water and vehicle movement, warm sunset light. No morphing, no disappearing objects, no camera reversal. End in a slow steady forward drift over the ship toward open water.",
+      "prompt_language": "en",
+      "reference_elements": [],
+      "resolution": "720p",
+      "speedramp": "auto",
+      "width": 1280
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3FlHLmtpdbbttJK5lw94richbN7/hf_20260719_060206_df92fb06-8290-4c79-a038-ebd3d907488f.mp4",
+    "status": "completed",
+    "thumbnail_url": "https://cdn.higgsfield.ai/user_3FlHLmtpdbbttJK5lw94richbN7/hf_20260719_060206_df92fb06-8290-4c79-a038-ebd3d907488f_thumbnail.webp"
+  }
+]
