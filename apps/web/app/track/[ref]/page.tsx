@@ -14,7 +14,7 @@ export async function generateMetadata({
   params: Promise<{ ref: string }>;
 }): Promise<Metadata> {
   const { ref } = await params;
-  const d = lookup(detectType(ref).value);
+  const d = await lookup(detectType(ref).value);
   return {
     title: d ? `${d.ref} · ${d.status} — Apex Logistics` : "Shipment not found — Apex Logistics",
     robots: { index: false }, // deep-links are shareable but not for indexing
@@ -25,7 +25,7 @@ export default async function TrackPage({ params }: { params: Promise<{ ref: str
   const { ref } = await params;
   const detection = detectType(ref);
   if (detection.type === "container" && detection.valid === false) notFound();
-  const shipment = lookup(detection.value);
+  const shipment = await lookup(detection.value);
   if (!shipment) notFound();
 
   return (

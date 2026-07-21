@@ -34,7 +34,7 @@ export async function GET(
     );
   }
 
-  const shipment = lookup(detection.value);
+  const shipment = await lookup(detection.value);
   if (!shipment) {
     // Generic message — never reveal whether a reference exists.
     return NextResponse.json(
