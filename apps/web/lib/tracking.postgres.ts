@@ -13,7 +13,7 @@ import { detectType } from "@apex/iso6346";
 import { getDb, schema } from "./db/client";
 import { createTrackingRequest, toT49RequestType } from "./terminal49";
 import type { Shipment, TrackingEvent, EventStatus } from "./tracking.types";
-import type { TrackingProvider, RegisterResult } from "./tracking.provider";
+import type { TrackingProvider, RegisterResult, RegisterOptions } from "./tracking.provider";
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
@@ -39,7 +39,9 @@ function minsSince(d: Date | null): number {
 function refKind(ref: string): "container" | "bl" | "booking" {
   const t = detectType(ref).type;
   if (t === "container") return "container";
-  if (t === "booking") return "booking";
+  // A bare all-numeric reference is, in freight practice, almost always a
+  // Bill of Lading rather than a booking — so prefer bl for those.
+  if (t === "booking") return /^\d+$/.test(ref.trim()) ? "bl" : "booking";
   return "bl";
 }
 
@@ -104,14 +106,15 @@ export class PostgresTrackingProvider implements TrackingProvider {
    * shell so the UI can show a "tracking is being set up" state immediately.
    * Real milestones arrive later via the webhook receiver.
    */
-  async register(ref: string): Promise<RegisterResult> {
+  async register(ref: string, opts: RegisterOptions = {}): Promise<RegisterResult> {
     const key = (ref ?? "").toUpperCase().replace(/\s+/g, "");
     if (!key) return { ok: false, error: "Empty reference." };
 
-    const kind = refKind(key);
+    const kind = opts.type ?? refKind(key);
     const t49 = await createTrackingRequest({
       requestNumber: key,
       requestType: toT49RequestType(kind),
+      scac: opts.scac,
     });
     if (!t49.ok) return { ok: false, error: t49.error ?? "Terminal49 request failed." };
 

@@ -13,7 +13,9 @@ import { register } from "@/lib/tracking";
 export const runtime = "nodejs";
 
 export async function POST(req: Request) {
-  const body = (await req.json().catch(() => null)) as { ref?: string } | null;
+  const body = (await req.json().catch(() => null)) as
+    | { ref?: string; scac?: string; type?: "container" | "bl" | "booking" }
+    | null;
   const detection = detectType(body?.ref ?? "");
 
   if (detection.type === "empty") {
@@ -33,7 +35,12 @@ export async function POST(req: Request) {
     );
   }
 
-  const result = await register(detection.value);
+  const scac = body?.scac && /^[A-Za-z]{2,4}$/.test(body.scac) ? body.scac.toUpperCase() : undefined;
+  const type =
+    body?.type === "container" || body?.type === "bl" || body?.type === "booking"
+      ? body.type
+      : undefined;
+  const result = await register(detection.value, { scac, type });
   if (!result.ok) {
     return NextResponse.json({ ok: false, error: result.error }, { status: 502 });
   }

@@ -21,6 +21,14 @@ export interface RegisterResult {
   error?: string;
 }
 
+/** Optional hints for registration. When omitted, the type is auto-detected. */
+export interface RegisterOptions {
+  /** 4-char carrier SCAC (e.g. "MAEU"). Omit to let the provider auto-detect. */
+  scac?: string;
+  /** Explicit reference type override. Omit to auto-detect from the reference. */
+  type?: "container" | "bl" | "booking";
+}
+
 export interface TrackingProvider {
   /** Human-readable provider name (e.g. "mock", "terminal49", "shipsgo"). */
   readonly name: string;
@@ -33,5 +41,5 @@ export interface TrackingProvider {
    * a tracking request / subscription so events start flowing to our webhook).
    * The mock has no upstream, so it omits this.
    */
-  register?(ref: string): Promise<RegisterResult>;
+  register?(ref: string, opts?: RegisterOptions): Promise<RegisterResult>;
 }

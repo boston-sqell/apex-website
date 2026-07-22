@@ -14,7 +14,7 @@
  */
 
 import type { Shipment } from "./tracking.types";
-import type { TrackingProvider, RegisterResult } from "./tracking.provider";
+import type { TrackingProvider, RegisterResult, RegisterOptions } from "./tracking.provider";
 import { MockTrackingProvider } from "./tracking.mock";
 import { PostgresTrackingProvider } from "./tracking.postgres";
 
@@ -49,7 +49,7 @@ export function lookup(ref: string): Promise<Shipment | null> {
  * Side-effectful and may consume a provider credit — call only on explicit
  * user intent, never on a bare read. Unsupported on the mock provider.
  */
-export function register(ref: string): Promise<RegisterResult> {
+export function register(ref: string, opts?: RegisterOptions): Promise<RegisterResult> {
   const p = getProvider();
   if (!p.register) {
     return Promise.resolve({
@@ -57,5 +57,5 @@ export function register(ref: string): Promise<RegisterResult> {
       error: "Live registration is not available on the current provider.",
     });
   }
-  return p.register(ref);
+  return p.register(ref, opts);
 }

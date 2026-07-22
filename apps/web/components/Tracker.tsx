@@ -33,6 +33,10 @@ export default function Tracker() {
   const [shipment, setShipment] = useState<Shipment | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  // Reference that returned "not found" — offers live registration.
+  const [notFoundRef, setNotFoundRef] = useState<string | null>(null);
+  const [registering, setRegistering] = useState(false);
+  const [notice, setNotice] = useState<string | null>(null);
 
   const detection = detectType(ref);
   let detectLabel = "";
@@ -48,6 +52,8 @@ export default function Tracker() {
     const v = value.trim();
     setShipment(null);
     setError(null);
+    setNotFoundRef(null);
+    setNotice(null);
     if (!v) {
       setError("Enter a container, B/L, or booking reference to continue.");
       return;
@@ -62,12 +68,47 @@ export default function Tracker() {
     try {
       const res = await fetch(`/api/track/${encodeURIComponent(v)}`);
       const json = await res.json();
-      if (json.ok) setShipment(json.shipment as Shipment);
-      else setError(json.error as string);
+      if (json.ok) {
+        setShipment(json.shipment as Shipment);
+      } else {
+        setError(json.error as string);
+        // Offer to start live tracking only for valid-but-unknown references.
+        if (json.code === "not_found") setNotFoundRef(d.value);
+      }
     } catch {
       setError("Something went wrong reaching the tracking service. Please try again.");
     } finally {
       setLoading(false);
+    }
+  }
+
+  async function startTracking(reference: string) {
+    setRegistering(true);
+    setError(null);
+    setNotice(null);
+    try {
+      const res = await fetch("/api/track/register", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ref: reference,
+          scac: carrier !== "auto" ? carrier : undefined,
+        }),
+      });
+      const json = await res.json();
+      if (json.ok) {
+        setNotFoundRef(null);
+        setNotice(
+          (json.message as string) ??
+            "Tracking is being set up. Milestones will appear as the carrier reports them.",
+        );
+      } else {
+        setError((json.error as string) ?? "Could not start tracking. Please try again.");
+      }
+    } catch {
+      setError("Something went wrong starting tracking. Please try again.");
+    } finally {
+      setRegistering(false);
     }
   }
 
@@ -134,6 +175,21 @@ export default function Tracker() {
       {error && (
         <div className="result err" role="alert">
           <strong>No result.</strong> {error}
+          {notFoundRef && (
+            <div className="tracker__register">
+              <Button type="button" onClick={() => startTracking(notFoundRef)} disabled={registering}>
+                {registering ? "Starting…" : `Track this shipment (${notFoundRef})`}
+              </Button>
+              <span className="tracker__register-hint">
+                Ask the carrier to begin reporting milestones for this reference.
+              </span>
+            </div>
+          )}
+        </div>
+      )}
+      {notice && (
+        <div className="result notice" role="status" aria-live="polite">
+          <strong>Tracking requested.</strong> {notice}
         </div>
       )}
       {shipment && <ShipmentResult d={shipment} fullViewHref={`/track/${shipment.ref}`} />}
