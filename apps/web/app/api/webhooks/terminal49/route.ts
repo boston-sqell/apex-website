@@ -153,8 +153,26 @@ async function applyEvent(db: ReturnType<typeof getDb>, body: unknown) {
     }
   }
 
-  // Insert events — idempotent on provider_event_id.
+  // Insert events — idempotent on provider_event_id, PLUS a content-guard so
+  // the same milestone can never double up even across sources/re-tests
+  // (same shipment + timestamp + description = the same real-world event).
   for (const e of n.events) {
+    const when = new Date(e.eventDateTime);
+    const dup = (
+      await db
+        .select({ id: schema.trackingEvents.id })
+        .from(schema.trackingEvents)
+        .where(
+          and(
+            eq(schema.trackingEvents.shipmentId, shipmentId),
+            eq(schema.trackingEvents.eventDateTime, when),
+            eq(schema.trackingEvents.description, e.description),
+          ),
+        )
+        .limit(1)
+    )[0];
+    if (dup) continue; // identical milestone already recorded — skip
+
     await db
       .insert(schema.trackingEvents)
       .values({
@@ -164,7 +182,7 @@ async function applyEvent(db: ReturnType<typeof getDb>, body: unknown) {
         eventCode: e.eventCode,
         description: e.description,
         locationUnlocode: e.locationUnlocode,
-        eventDateTime: new Date(e.eventDateTime),
+        eventDateTime: when,
         providerEventId: e.providerEventId,
       })
       .onConflictDoNothing({ target: schema.trackingEvents.providerEventId });
